@@ -647,11 +647,14 @@ local function attach(buf)
 			if win_open and info and info.buf == cur_buf then
 				clear_source_marks(info.buf)
 			end
-			if config.auto then
-				schedule_render(false)
-			else
+			if win_open then
 				hide()
 				state.last_key = nil
+			elseif not config.auto then
+				state.last_key = nil
+			end
+			if config.auto then
+				schedule_render(false)
 			end
 		end,
 	})
